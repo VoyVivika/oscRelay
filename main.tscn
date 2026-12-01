@@ -86,8 +86,7 @@ layout_mode = 2
 text = "Functions"
 horizontal_alignment = 1
 
-[node name="CreateNode" parent="." unique_id=1783854119 node_paths=PackedStringArray("handler") instance=ExtResource("6_7mycd")]
+[node name="CreateNode" parent="." unique_id=1783854119 node_paths=PackedStringArray("Handler") instance=ExtResource("6_7mycd")]
 visible = false
 transient_to_focused = true
-force_native = false
-handler = NodePath("../VBoxContainer/HBoxContainer/GraphEdit")
+Handler = NodePath("../VBoxContainer/HBoxContainer/GraphEdit")

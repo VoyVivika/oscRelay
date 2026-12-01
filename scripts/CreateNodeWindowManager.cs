@@ -1,7 +1,6 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using LucHeart.CoreOSC;
 using VoyVivika.OSCRelay.Nodes;
 
 namespace VoyVivika.OSCRelay;
@@ -11,13 +10,13 @@ public partial class CreateNodeWindowManager : Window
 	private Dictionary<TreeItem, Type> _types;
 	
 	[Export]
-	public Tree tree;
+	public Tree Tree;
 	[Export]
 	public Button AddButton;
 	[Export]
 	public Button CancelButton;
 	[Export]
-	public GraphHandler handler;
+	public GraphHandler Handler;
 	
 	
 	public override void _Ready()
@@ -26,38 +25,42 @@ public partial class CreateNodeWindowManager : Window
 		
 		_types = new Dictionary<TreeItem, Type>();
 		
-		TreeItem root = tree.CreateItem();
+		TreeItem root = Tree.CreateItem();
 		root.DisableFolding = true;
 		
 		// OSC Nodes
 		{
-			TreeItem osc_root = tree.CreateItem(root);
-			osc_root.Collapsed = true;
-			osc_root.SetText(0, "OSC");
-			osc_root.SetSelectable(0, false);
+			TreeItem oscRoot = Tree.CreateItem(root);
+			oscRoot.Collapsed = true;
+			oscRoot.SetText(0, "OSC");
+			oscRoot.SetSelectable(0, false);
 
-			TreeItem osc_listener = tree.CreateItem(osc_root);
-			osc_listener.SetText(0, "OSC Listener");
-			_types.Add(osc_listener, typeof(OscListenerNode));
+			{
+				TreeItem oscListener = Tree.CreateItem(oscRoot);
+				oscListener.SetText(0, "OSC Listener");
+				_types.Add(oscListener, typeof(OscListenerNode));
+			}
 
-			TreeItem osc_sender = tree.CreateItem(osc_root);
-			osc_sender.SetText(0, "OSC Sender");
-			_types.Add(osc_sender, typeof(OscSenderNode));
+			{
+				TreeItem oscSender = Tree.CreateItem(oscRoot);
+				oscSender.SetText(0, "OSC Sender");
+				_types.Add(oscSender, typeof(OscSenderNode));
+			}
 		}
 		
 		// Types
 		{
-			TreeItem var_root = tree.CreateItem(root);
-			var_root.Collapsed = true;
-			var_root.SetText(0, "Types & Their Functions");
-			var_root.SetSelectable(0, false);
+			TreeItem varRoot = Tree.CreateItem(root);
+			varRoot.Collapsed = true;
+			varRoot.SetText(0, "Types & Their Functions");
+			varRoot.SetSelectable(0, false);
 			
 			// Integer
 			{
-				TreeItem var_int_node = tree.CreateItem(var_root);
-				var_int_node.Collapsed = true;
-				var_int_node.SetText(0, "Integer");
-				_types.Add(var_int_node, typeof(IntegerNode));
+				TreeItem varIntNode = Tree.CreateItem(varRoot);
+				varIntNode.Collapsed = true;
+				varIntNode.SetText(0, "Integer");
+				_types.Add(varIntNode, typeof(IntegerNode));
 			}
 		}
 
@@ -65,7 +68,7 @@ public partial class CreateNodeWindowManager : Window
 		AddButton.Pressed += OnAddButtonPressed;
 		AddButton.Disabled = true;
 		CancelButton.Pressed += OnCloseRequested;
-		tree.ItemSelected += OnTreeSelectionChanged;
+		Tree.ItemSelected += OnTreeSelectionChanged;
 	}
 
 	private void OnCloseRequested()
@@ -75,21 +78,25 @@ public partial class CreateNodeWindowManager : Window
 
 	private void OnTreeSelectionChanged()
 	{
-		Type type;
-		AddButton.Disabled = !_types.TryGetValue(tree.GetSelected(), out type);
+		AddButton.Disabled = !_types.TryGetValue(Tree.GetSelected(), out _);
 	}
 
 	private void OnAddButtonPressed()
 	{
-		var selection = tree.GetSelected();
+		var selection = Tree.GetSelected();
 		if (selection == null) return;
-		Type type;
-		if (_types.TryGetValue(selection, out type))
+		if (_types.TryGetValue(selection, out Type type))
 		{
-			BaseNode node;
-			node = (BaseNode)Activator.CreateInstance(type);
-			handler.AddChild(node);
-			node.PositionOffset = handler.GraphClickedPosition + handler.ScrollOffset;
+			if (type == null)
+			{
+				GD.PrintErr("null type gotten in create window for selection: " + nameof(selection));
+				return;
+			}
+
+			BaseNode node = (BaseNode)Activator.CreateInstance(type);
+			Handler.AddChild(node);
+			// ReSharper disable once PossibleNullReferenceException
+			node.PositionOffset = Handler.GraphClickedPosition + Handler.ScrollOffset;
 			Hide();
 		}
 	}

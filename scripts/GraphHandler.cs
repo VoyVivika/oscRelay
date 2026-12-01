@@ -113,13 +113,13 @@ namespace VoyVivika.OSCRelay
 		}
 		
 		// if two nodes are connected
-		public bool IsNodeConnected(
+		public new bool IsNodeConnected(
 			StringName fromNode,
 			int fromPort,
 			StringName toNode,
 			int toPort)
 		{
-			foreach (Godot.Collections.Dictionary connection in GetConnectionList())
+			foreach (Dictionary connection in GetConnectionList())
 			{
 				if ((StringName)connection["from_node"] == fromNode &&
 				    (int)connection["from_port"] == fromPort &&
@@ -135,7 +135,7 @@ namespace VoyVivika.OSCRelay
 
 		public NodeConnection GetInputConnection(StringName toNode, int toPort)
 		{
-			foreach (Godot.Collections.Dictionary connection in GetConnectionList())
+			foreach (Dictionary connection in GetConnectionList())
 			{
 				if ((StringName)connection["to_node"] == toNode &&
 				    (int)connection["to_port"] == toPort)
@@ -154,7 +154,7 @@ namespace VoyVivika.OSCRelay
 		{
 			List<NodeConnection> connections = new List<NodeConnection>();
 			
-			foreach (Godot.Collections.Dictionary connection in GetConnectionList())
+			foreach (Dictionary connection in GetConnectionList())
 			{
 				if ((StringName)connection["from_node"] == fromNode &&
 				    (int)connection["from_port"] == fromPort)
@@ -180,7 +180,7 @@ namespace VoyVivika.OSCRelay
 		// if this node has an input connection
 		public bool HasInputConnection(StringName nodeName, int portIndex)
 		{
-			foreach (Godot.Collections.Dictionary connection in GetConnectionList())
+			foreach (Dictionary connection in GetConnectionList())
 			{
 				if ((StringName)connection["to_node"] == nodeName &&
 				    (int)connection["to_port"] == portIndex)
@@ -194,7 +194,7 @@ namespace VoyVivika.OSCRelay
 		
 		public bool HasOutputConnection(StringName nodeName, int portIndex)
 		{
-			foreach (Godot.Collections.Dictionary connection in GetConnectionList())
+			foreach (Dictionary connection in GetConnectionList())
 			{
 				if ((StringName)connection["from_node"] == nodeName &&
 				    (int)connection["from_port"] == portIndex)
@@ -206,7 +206,7 @@ namespace VoyVivika.OSCRelay
 			return false;
 		}
 
-		// idk why these have to be longs but it'll complain if I don't do this. These functions use ints
+		// IDK why these have to be longs, but it'll complain if I don't do this. These functions use ints
 		private void OnConnectionRequest(StringName fromNode, long fromPort, StringName toNode, long toPort)
 		{
 			BaseNode _fromNode = GetNode<BaseNode>(new NodePath(fromNode));

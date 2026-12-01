@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://boyrkdai2a0xt" path="res://scripts/CreateNodeWindowManager.cs" id="1_0gbb4"]
 
-[node name="CreateNode" type="Window" unique_id=1783854119 node_paths=PackedStringArray("tree", "AddButton", "CancelButton")]
+[node name="CreateNode" type="Window" unique_id=1783854119 node_paths=PackedStringArray("Tree", "AddButton", "CancelButton")]
 oversampling_override = 1.0
 title = "Add Node"
 initial_position = 1
@@ -10,9 +10,8 @@ size = Vector2i(960, 540)
 transient = true
 exclusive = true
 minimize_disabled = true
-force_native = true
 script = ExtResource("1_0gbb4")
-tree = NodePath("VBoxContainer/Tree")
+Tree = NodePath("VBoxContainer/Tree")
 AddButton = NodePath("VBoxContainer/HBoxContainer/Add")
 CancelButton = NodePath("VBoxContainer/HBoxContainer/Cancel")
 
